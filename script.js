@@ -371,7 +371,24 @@ function setupEventListeners() {
 }
 
 // Search Function
-
+function performSearch() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+    
+    if (searchTerm === '') {
+        displayProducts(products);
+        return;
+    }
+    
+    const filtered = products.filter(product => 
+        product.title.toLowerCase().includes(searchTerm) ||
+        product.category.toLowerCase().includes(searchTerm)
+    );
+    
+    displayProducts(filtered);
+    
+    // Reset filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+}
 
 // Show Notification
 function showNotification(message) {
